@@ -1,4 +1,4 @@
-import { test, chromium } from "@playwright/test";
+import { test, chromium, expect } from "@playwright/test";
 
 test("main test", async ({}) => {
   /*
@@ -51,6 +51,10 @@ test("main test", async ({}) => {
     await page.mouse.wheel(0, 100);
     await page.waitForTimeout(100);
   }
+
+  await expect(
+    page.getByRole("link", { name: "Load more Pokémon" }),
+  ).toBeVisible();
 
   await browser.close();
 });
